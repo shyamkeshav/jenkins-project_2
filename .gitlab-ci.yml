@@ -1,12 +1,21 @@
-image : node:latest
+stages :
+  - build
 
-cache:
-  paths:
-    - node_modules/
-
-build:
-  script:
-    - npm install
+build-job :
+  stage : build
+  image : node:latest
+  preBuild:
+    commands:
+      - nvm install 16
+      - nvm use 16
+      - node -v
+      - npm ci
+  script :
     - npm run build
+  cache :
+    paths:
+      - node_modules/
+
+
 
   
