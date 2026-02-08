@@ -3,10 +3,8 @@ stages :
 
 build-job :
   stage : build
-  image : node:latest
+  image : node:16-alpine
   script :
-    - nvm install 16
-    - nvm use 16
     - node -v
     - npm ci
     - npm run build
