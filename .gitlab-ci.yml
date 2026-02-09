@@ -8,9 +8,14 @@ build-job :
     - node -v
     - npm ci
     - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week    
   cache :
     paths:
       - node_modules/
+
 
 
 
