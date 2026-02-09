@@ -29,8 +29,6 @@ deploy-job :
   script:
     - echo "Deploying to EC2..."
     - rsync -avz dist/ $EC2_USER@$EC2_HOST:$DEPLOY_PATH
-  only:
-    - master
     
 
 
