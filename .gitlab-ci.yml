@@ -30,6 +30,7 @@ deploy-job:
     - rsync -avz dist/ $EC2_USER@$EC2_HOST:$DEPLOY_PATH
   only:
     - master
+    
 
 
   
