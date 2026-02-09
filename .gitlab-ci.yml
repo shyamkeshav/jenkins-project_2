@@ -16,7 +16,7 @@ build-job :
     paths:
       - node_modules/
 
-deploy-job:
+deploy-job :
   stage: deploy
   image: alpine:latest
   before_script:
