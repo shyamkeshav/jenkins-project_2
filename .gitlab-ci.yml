@@ -27,8 +27,8 @@ deploy-job:
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     #- echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/id_rsa
-    - echo "$SSH_PRIVATE_KEY" | wc -c
-    - printf "%s\n" "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - echo "$EC2_SSH_KEY" | wc -c
+    - printf "%s\n" "$EC2_SSH_KEY" > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts 2>/dev/null 
   script:
