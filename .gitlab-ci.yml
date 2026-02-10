@@ -14,9 +14,14 @@ build-job:
   script:
     - npm ci
     - npm run build
+    # This command finds where the 'index.html' was actually generated
+    - find . -name "index.html"
+    # This lists the contents of the root to see if 'dist' or 'build' exists
+    - ls -F
   artifacts:
     paths:
       - dist/
+      - build/  # Including both temporarily to ensure something is caught
     expire_in: 1 week
 
 deploy-job:
