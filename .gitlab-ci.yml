@@ -27,9 +27,10 @@ deploy-job:
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     #- echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/id_rsa
+    - echo "$SSH_PRIVATE_KEY" | wc -c
     - printf "%s\n" "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts 2>/dev/null 
   script:
     - echo "Deploying to EC2..."
-    - rsync -avz dist/ $EC2_USER@$EC2_HOST:$DEPLOY_PATH
+    - rsync -avz -e "ssh -o StrictHostKeyChecking=no" dist/ $EC2_USER@$EC2_HOST:$DEPLOY_PATH
