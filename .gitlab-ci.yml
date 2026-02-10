@@ -23,7 +23,7 @@ deploy-job :
   before_script:
     - apk add --no-cache openssh rsync
     - mkdir -p ~/.ssh
-    - echo "$EC2_SSH_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - echo $EC2_SSH_KEY | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -t "$EC2_HOST" >> ~/.ssh/known_hosts >/dev/null || true
   script:
