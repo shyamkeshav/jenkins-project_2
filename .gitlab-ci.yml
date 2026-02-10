@@ -28,7 +28,7 @@ deploy-job :
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -t "$EC2_HOST" >> ~/.ssh/known_hosts >/dev/null || true
   script:
-    - echo "Deploying to EC2...."
+    - echo "Deploying to EC2..."
     - rsync -avz dist/ $EC2_USER@$EC2_HOST:$DEPLOY_PATH
     
 
