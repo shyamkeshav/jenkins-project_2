@@ -26,7 +26,8 @@ deploy-job:
     - apk add --no-cache openssh rsync
     - eval $(ssh-agent -s)
     # Adding the key to ssh-agent is often more reliable than writing to id_rsa
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+    #- echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+    - printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts
