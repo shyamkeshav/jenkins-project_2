@@ -31,16 +31,19 @@ pipeline {
 
     post {
         always {
-            // FIX: We wrap the cleanup in 'node' to give it a workspace context
             script {
-                echo "Cleaning up local Docker images to save space..."
-                sh "docker rmi ${env.REGISTRY}:${env.IMAGE_TAG} || true"
-                sh "docker rmi ${env.REGISTRY}:latest || true"
-                sh "docker logout ghcr.io || true"
-                // This clears unused build layers (dangling images)
-                sh "docker image prune -f"
+                // Wrap in a catchError so cleanup issues don't fail the build
+                catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                    echo "Cleaning up local Docker environment..."
+                    sh "docker rmi ${env.REGISTRY}:${env.IMAGE_TAG} || true"
+                    sh "docker rmi ${env.REGISTRY}:latest || true"
+                    sh "docker logout ghcr.io || true"
+                    // prune -f is the industry standard for keeping t3.mediums healthy
+                    sh "docker image prune -f"
+                }
             }
         }
+    
         success {
             echo "Pipeline finished successfully."
         }
