@@ -4,6 +4,7 @@ pipeline {
     environment {
         REGISTRY = "ghcr.io/shyamkeshav/jenkins-project_2"
         IMAGE_TAG = "${env.BUILD_NUMBER}"
+        DOCKERNAME = "parellishyamsunder/jenkins-project_2"
         // Matches the ID in Manage Jenkins > Credentials
         GH_CREDS = credentials('github-token')
     }
@@ -13,7 +14,7 @@ pipeline {
             steps {
                 script {
                     echo "--- Stage 1: Building Image ---"
-                    sh "docker build -t ${env.REGISTRY}:${env.IMAGE_TAG} ."
+                    sh "docker build -t ${env.DOCKERNAME}:${env.IMAGE_TAG} ."
                 }
             }
         }
@@ -26,11 +27,11 @@ pipeline {
                     sh 'echo ${GH_CREDS_PSW} | docker login -u ${GH_CREDS_USR} --password-stdin'
                     
                     echo "--- Pushing Image Tag: ${env.IMAGE_TAG} ---"
-                    sh "docker push ${env.REGISTRY}:${env.IMAGE_TAG}"
+                    sh "docker push ${env.DOCKERNAME}:${env.IMAGE_TAG}"
                     
                     echo "--- Pushing Latest Tag ---"
-                    sh "docker tag ${env.REGISTRY}:${env.IMAGE_TAG} ${env.REGISTRY}:latest"
-                    sh "docker push ${env.REGISTRY}:latest"
+                    sh "docker tag ${env.DOCKERNAME}:${env.IMAGE_TAG} ${env.DOCKERNAME}:latest"
+                    sh "docker push ${env.DOCKERNAME}:latest"
                 }
             }
         }
@@ -52,7 +53,7 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline finished successfully. Image is in GitHub Packages!"
+            echo "Pipeline finished successfully. Image is in DOCKERHub Packages!"
         }
         failure {
             echo "Pipeline failed. Check GitHub Token permissions or Dockerfile syntax."
