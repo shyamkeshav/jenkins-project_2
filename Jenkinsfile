@@ -23,7 +23,7 @@ pipeline {
                 script {
                     echo "--- Logging into Docker Hub ---"
                     // Single quotes (') are used here to keep the secret masked in logs
-                    sh 'echo ${DOCKER_CREDS_PSW} | docker login -u ${DOCKER_CREDS_USR} --password-stdin'
+                    sh 'echo ${GH_CREDS_PSW} | docker login -u ${GH_CREDS_USR} --password-stdin'
                     
                     echo "--- Pushing Image Tag: ${env.IMAGE_TAG} ---"
                     sh "docker push ${env.REGISTRY}:${env.IMAGE_TAG}"
