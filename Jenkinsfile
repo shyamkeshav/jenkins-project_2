@@ -32,7 +32,7 @@ pipeline {
     post {
         always {
             script {
-                // Wrap in a catchError so cleanup issues don't fail the build
+                // Wrap in a catchError so cleanup issues dont fail the build
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
                     echo "Cleaning up local Docker environment..."
                     sh "docker rmi ${env.REGISTRY}:${env.IMAGE_TAG} || true"
