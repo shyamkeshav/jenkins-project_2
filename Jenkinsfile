@@ -2,10 +2,8 @@ pipeline {
     agent any // Global agent to ensure a workspace is allocated
 
     environment {
-        REGISTRY = "ghcr.io/shyamkeshav/jenkins-project_2"
         IMAGE_TAG = "${env.BUILD_NUMBER}"
         DOCKERNAME = "parellishyamsunder/jenkins-project_2"
-        // Matches the ID in Manage Jenkins > Credentials
         GH_CREDS = credentials('github-token')
     }
 
@@ -42,8 +40,8 @@ pipeline {
                 script {
                     echo "--- Stage 3: Automatic Cleanup ---"
                     // These commands clean the t3.medium regardless of previous stage results
-                    sh "docker rmi ${env.REGISTRY}:${env.IMAGE_TAG} || true"
-                    sh "docker rmi ${env.REGISTRY}:latest || true"
+                    sh "docker rmi ${env.DOCKERNAME}:${env.IMAGE_TAG} || true"
+                    sh "docker rmi ${env.DOCKERNAME}:latest || true"
                     sh "docker logout ghcr.io || true"
                     sh "docker image prune -f"
                 }
