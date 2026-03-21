@@ -38,7 +38,7 @@ pipeline {
                     sh "docker rmi ${env.REGISTRY}:${env.IMAGE_TAG} || true"
                     sh "docker rmi ${env.REGISTRY}:latest || true"
                     sh "docker logout ghcr.io || true"
-                    // prune -f is the industry standard for keeping t3.mediums healthy
+                    // prune -f is the industry standard for keeping the t3.mediums healthy
                     sh "docker image prune -f"
                 }
             }
