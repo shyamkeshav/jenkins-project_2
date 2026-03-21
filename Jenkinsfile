@@ -18,12 +18,17 @@ pipeline {
             }
         }
 
-        stage('Push to GitHub') {
+        stage('Push to Docker Hub') {
             steps {
                 script {
-                    echo "--- Stage 2: Logging in and Pushing ---"
-                    sh "echo ${GH_CREDS_PSW} | docker login ghcr.io -u ${GH_CREDS_USR} --password-stdin"
+                    echo "--- Logging into Docker Hub ---"
+                    // Single quotes (') are used here to keep the secret masked in logs
+                    sh 'echo ${DOCKER_CREDS_PSW} | docker login -u ${DOCKER_CREDS_USR} --password-stdin'
+                    
+                    echo "--- Pushing Image Tag: ${env.IMAGE_TAG} ---"
                     sh "docker push ${env.REGISTRY}:${env.IMAGE_TAG}"
+                    
+                    echo "--- Pushing Latest Tag ---"
                     sh "docker tag ${env.REGISTRY}:${env.IMAGE_TAG} ${env.REGISTRY}:latest"
                     sh "docker push ${env.REGISTRY}:latest"
                 }
