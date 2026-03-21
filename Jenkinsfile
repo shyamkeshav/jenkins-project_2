@@ -4,7 +4,7 @@ pipeline {
     environment {
         REGISTRY = "ghcr.io/shyamkeshav/jenkins-project_2"
         IMAGE_TAG = "${env.BUILD_NUMBER}"
-        // Make sure the ID below exactly matches your Jenkins Credentials ID
+        // Matches the ID in your Jenkins Credentials
         GH_CREDS = credentials('github-token')
     }
 
@@ -12,12 +12,14 @@ pipeline {
         stage('Docker Build') {
             steps {
                 echo "Building Image: ${env.REGISTRY}:${env.IMAGE_TAG}"
+                // The dot at the end is important!
                 sh "docker build -t ${env.REGISTRY}:${env.IMAGE_TAG} ."
             }
         }
 
         stage('Login & Push to GitHub') {
             steps {
+                // Login using the environment variables from credentials()
                 sh "echo ${GH_CREDS_PSW} | docker login ghcr.io -u ${GH_CREDS_USR} --password-stdin"
                 
                 echo "Pushing Image..."
@@ -32,13 +34,12 @@ pipeline {
     post {
         always {
             script {
-                // Wrap in a catchError so cleanup issues dont fail the build
+                // catchError ensures cleanup failure doesn't turn the whole build RED
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
                     echo "Cleaning up local Docker environment..."
                     sh "docker rmi ${env.REGISTRY}:${env.IMAGE_TAG} || true"
                     sh "docker rmi ${env.REGISTRY}:latest || true"
                     sh "docker logout ghcr.io || true"
-                    // prune -f is the industry standard for keeping t3.mediums healthy
                     sh "docker image prune -f"
                 }
             }
@@ -47,6 +48,7 @@ pipeline {
         success {
             echo "Pipeline finished successfully. Jolly"
         }
+        
         failure {
             echo "Pipeline failed. Check credentials or Dockerfile syntax."
         }
