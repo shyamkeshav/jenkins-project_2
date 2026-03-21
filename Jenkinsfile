@@ -32,7 +32,7 @@ pipeline {
     post {
         always {
             // FIX: We wrap the cleanup in 'node' to give it a workspace context
-            node {
+            script {
                 echo "Cleaning up local Docker images to save space..."
                 sh "docker rmi ${env.REGISTRY}:${env.IMAGE_TAG} || true"
                 sh "docker rmi ${env.REGISTRY}:latest || true"
