@@ -51,4 +51,3 @@ pipeline {
             echo "Pipeline failed. Check credentials or Dockerfile syntax."
         }
     }
-}
