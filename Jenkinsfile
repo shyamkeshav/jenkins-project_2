@@ -45,7 +45,7 @@ pipeline {
         }
     
         success {
-            echo "Pipeline finished successfully."
+            echo "Pipeline finished successfully. Jolly"
         }
         failure {
             echo "Pipeline failed. Check credentials or Dockerfile syntax."
